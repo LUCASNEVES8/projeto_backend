@@ -1,0 +1,44 @@
+const express = require("express")
+const app = express.Router()
+app.use(express.json())
+
+app.get("/inicio", (req, res) => {
+    res.send("Página inicial")
+})
+app.get("/teste", (req, res) => {
+    res.send("Rota de teste")
+})
+app.get("/usuario", (req, res) => {
+    res.json(usuario)
+})
+app.get("/usuario/:id", (req, res) => {
+    const id = req.params.id
+    const objetoUsuario = usuario.find(item => item.id == id)
+    res.json(objetoUsuario)
+})
+let usuario = [
+    {
+        id: 1,
+        nome: "Lucas",
+        email: "lucas@email.com.br"
+    },
+    {
+        id: 2,
+        nome: "Janaina",
+        email: "janaina@email.com.br"
+    },
+    {
+        id: 3,
+        nome: "Nivaldo",
+        email: "nivaldo@email.com.br"
+    },   
+]
+app.post("/usuario", (req, res) => {
+    const {nome, email} = req.body
+    const objetoUsuario = {id: usuario.length + 1, nome, email}
+    usuario.push(objetoUsuario)
+    res.status(201).json({resposta: "Usuário inserido com sucesso!!!"})
+})
+
+app.post
+module.exports = app
